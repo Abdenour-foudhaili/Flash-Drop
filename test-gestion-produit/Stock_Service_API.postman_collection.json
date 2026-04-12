@@ -1,0 +1,160 @@
+{
+  "info": {
+    "name": "Stock Service API",
+    "description": "Collection complète pour tester le CRUD du stock-service via API Gateway",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8081", "type": "string" },
+    { "key": "stockId", "value": "1", "type": "string" },
+    { "key": "productId", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "CRUD",
+      "item": [
+        {
+          "name": "Créer un stock",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Stock Principal\",\n  \"productId\": 1,\n  \"productName\": \"Produit Test\",\n  \"quantite\": 100,\n  \"quantiteReservee\": 0,\n  \"seuilAlerte\": 10\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/stocks/create", "host": ["{{baseUrl}}"], "path": ["api", "stocks", "create"] }
+          }
+        },
+        {
+          "name": "Lister tous les stocks",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/stocks/all", "host": ["{{baseUrl}}"], "path": ["api", "stocks", "all"] }
+          }
+        },
+        {
+          "name": "Obtenir un stock par ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/stocks/{{stockId}}", "host": ["{{baseUrl}}"], "path": ["api", "stocks", "{{stockId}}"] }
+          }
+        },
+        {
+          "name": "Obtenir un stock par Product ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/stocks/product/{{productId}}", "host": ["{{baseUrl}}"], "path": ["api", "stocks", "product", "{{productId}}"] }
+          }
+        },
+        {
+          "name": "Modifier un stock",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Stock Principal (Modifié)\",\n  \"productId\": 1,\n  \"productName\": \"Produit Test\",\n  \"quantite\": 200,\n  \"quantiteReservee\": 5,\n  \"seuilAlerte\": 15\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/stocks/update/{{stockId}}", "host": ["{{baseUrl}}"], "path": ["api", "stocks", "update", "{{stockId}}"] }
+          }
+        },
+        {
+          "name": "Supprimer un stock",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/stocks/delete/{{stockId}}", "host": ["{{baseUrl}}"], "path": ["api", "stocks", "delete", "{{stockId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Opérations Stock",
+      "item": [
+        {
+          "name": "Réserver du stock",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/stocks/reserve?productId={{productId}}&quantite=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "stocks", "reserve"],
+              "query": [
+                { "key": "productId", "value": "{{productId}}" },
+                { "key": "quantite", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Libérer du stock",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/stocks/release?productId={{productId}}&quantite=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "stocks", "release"],
+              "query": [
+                { "key": "productId", "value": "{{productId}}" },
+                { "key": "quantite", "value": "5" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Vérifier disponibilité",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/stocks/check/{{productId}}/20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "stocks", "check", "{{productId}}", "20"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alertes",
+      "item": [
+        {
+          "name": "Stocks en alerte basse",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/stocks/low-stock", "host": ["{{baseUrl}}"], "path": ["api", "stocks", "low-stock"] }
+          }
+        },
+        {
+          "name": "Stocks en rupture",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/stocks/out-of-stock", "host": ["{{baseUrl}}"], "path": ["api", "stocks", "out-of-stock"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Direct (port 8084)",
+      "item": [
+        {
+          "name": "Lister tous (direct)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8084/api/stocks/all", "host": ["localhost"], "port": "8084", "path": ["api", "stocks", "all"] }
+          }
+        },
+        {
+          "name": "Créer (direct)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Stock Direct\",\n  \"productId\": 2,\n  \"productName\": \"Produit 2\",\n  \"quantite\": 50,\n  \"seuilAlerte\": 5\n}"
+            },
+            "url": { "raw": "http://localhost:8084/api/stocks/create", "host": ["localhost"], "port": "8084", "path": ["api", "stocks", "create"] }
+          }
+        }
+      ]
+    }
+  ]
+}

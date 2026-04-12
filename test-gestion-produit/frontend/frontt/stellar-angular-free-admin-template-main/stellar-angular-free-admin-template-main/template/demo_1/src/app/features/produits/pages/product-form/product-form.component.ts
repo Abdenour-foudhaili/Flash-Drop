@@ -66,7 +66,6 @@ export class ProductFormComponent implements OnInit {
             name: product.name,
             description: product.description,
             price: product.price,
-            stock: product.stock,
             category: product.category,
             discountPercentage: product.discountPercentage,
             startDate: this.toInputDate(product.flashStartDate || ''),

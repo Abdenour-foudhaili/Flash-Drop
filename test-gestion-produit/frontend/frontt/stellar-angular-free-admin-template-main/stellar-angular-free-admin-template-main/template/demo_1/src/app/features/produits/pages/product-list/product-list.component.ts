@@ -310,8 +310,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
       sort === 'name' ||
       sort === 'category' ||
       sort === 'price' ||
-      sort === 'discountPercentage' ||
-      sort === 'stock'
+      sort === 'discountPercentage'
     ) {
       this.sortField = sort;
     }

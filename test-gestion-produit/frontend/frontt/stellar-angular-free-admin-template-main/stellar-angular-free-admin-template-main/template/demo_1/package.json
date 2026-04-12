@@ -3,7 +3,7 @@
   "version": "1.0.1",
   "scripts": {
     "ng": "ng",
-    "start": "set NODE_OPTIONS=--openssl-legacy-provider && ng serve --host 127.0.0.1 --port 4300",
+    "start": "set NODE_OPTIONS=--openssl-legacy-provider && ng serve --host 127.0.0.1 --port 4300 --serve-path / --live-reload true",
     "build": "ng build",
     "test": "ng test",
     "lint": "ng lint",

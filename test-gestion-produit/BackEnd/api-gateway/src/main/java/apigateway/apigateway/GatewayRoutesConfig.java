@@ -13,6 +13,8 @@ public class GatewayRoutesConfig {
 		return builder.routes()
 				.route("product-service",
 						r -> r.path("/products", "/products/", "/products/**").uri("lb://PRODUCT-SERVICE"))
+				.route("stock-service",
+						r -> r.path("/api/stocks", "/api/stocks/**").uri("lb://STOCK-SERVICE"))
 				.build();
 	}
 }

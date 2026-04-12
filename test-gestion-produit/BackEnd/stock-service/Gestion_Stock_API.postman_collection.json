@@ -1,0 +1,232 @@
+{
+    "info": {
+        "name": "Gestion Stock API",
+        "description": "Collection pour tester les endpoints du microservice stock-service",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Create Stock",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"nom\": \"Stock Principal\",\n  \"productId\": 1,\n  \"quantite\": 100,\n  \"quantiteReservee\": 0\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8084/api/stocks/create",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8084",
+                    "path": [
+                        "api",
+                        "stocks",
+                        "create"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get All Stocks",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8084/api/stocks/all",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8084",
+                    "path": [
+                        "api",
+                        "stocks",
+                        "all"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get Stock By ID",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8084/api/stocks/1",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8084",
+                    "path": [
+                        "api",
+                        "stocks",
+                        "1"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get Stock By Product ID",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8084/api/stocks/product/1",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8084",
+                    "path": [
+                        "api",
+                        "stocks",
+                        "product",
+                        "1"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Update Stock",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"nom\": \"Stock Principal (Ajourné)\",\n  \"productId\": 1,\n  \"quantite\": 200,\n  \"quantiteReservee\": 10\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8084/api/stocks/update/1",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8084",
+                    "path": [
+                        "api",
+                        "stocks",
+                        "update",
+                        "1"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Reserve Stock",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8084/api/stocks/reserve?productId=1&quantite=5",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8084",
+                    "path": [
+                        "api",
+                        "stocks",
+                        "reserve"
+                    ],
+                    "query": [
+                        {
+                            "key": "productId",
+                            "value": "1"
+                        },
+                        {
+                            "key": "quantite",
+                            "value": "5"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Release Stock",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8084/api/stocks/release?productId=1&quantite=5",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8084",
+                    "path": [
+                        "api",
+                        "stocks",
+                        "release"
+                    ],
+                    "query": [
+                        {
+                            "key": "productId",
+                            "value": "1"
+                        },
+                        {
+                            "key": "quantite",
+                            "value": "5"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Check Disponibilité",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8084/api/stocks/check/1/10",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8084",
+                    "path": [
+                        "api",
+                        "stocks",
+                        "check",
+                        "1",
+                        "10"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Delete Stock",
+            "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8084/api/stocks/delete/1",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8084",
+                    "path": [
+                        "api",
+                        "stocks",
+                        "delete",
+                        "1"
+                    ]
+                }
+            }
+        }
+    ]
+}
