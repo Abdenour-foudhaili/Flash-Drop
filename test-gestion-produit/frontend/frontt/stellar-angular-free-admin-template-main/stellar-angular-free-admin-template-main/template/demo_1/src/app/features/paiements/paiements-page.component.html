@@ -1,0 +1,52 @@
+<section class="fd-page">
+  <header class="fd-page__header row align-items-start align-items-md-center">
+    <div class="col-md-8">
+      <h1 class="fd-page__title">Paiements</h1>
+      <p class="fd-page__subtitle">
+        Autorisations, captures et échecs de paiement liés aux commandes. Données mock pour le futur service Paiement.
+      </p>
+    </div>
+    <div class="col-md-4 fd-page__actions text-md-right mt-3 mt-md-0">
+      <button type="button" class="btn btn-primary font-weight-semibold" (click)="onPrimaryAction()">
+        <i class="icon-refresh mr-2"></i>Synchroniser PSP
+      </button>
+    </div>
+  </header>
+
+  <div class="card fd-page__content grid-margin stretch-card">
+    <div class="card-body">
+      <div class="fd-page__toolbar d-flex flex-wrap align-items-center">
+        <h2 class="h5 mb-0 font-weight-bold">Transactions</h2>
+        <span class="badge fd-badge-mock ml-auto">Données fictives</span>
+      </div>
+      <div class="table-responsive rounded border">
+        <table class="table table-hover mb-0">
+          <thead class="thead-light">
+            <tr>
+              <th>ID</th>
+              <th>Commande</th>
+              <th class="text-right">Montant</th>
+              <th>Moyen</th>
+              <th class="d-none d-md-table-cell">Carte</th>
+              <th>Statut</th>
+              <th class="d-none d-lg-table-cell">Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of payments">
+              <td class="font-weight-semibold text-nowrap small">{{ p.id }}</td>
+              <td class="text-nowrap">{{ p.orderReference }}</td>
+              <td class="text-right font-weight-medium">{{ p.amount | number : '1.2-2' }} {{ p.currency }}</td>
+              <td>{{ methodLabel(p.method) }}</td>
+              <td class="d-none d-md-table-cell text-muted">{{ p.cardLast4 ? '···· ' + p.cardLast4 : '—' }}</td>
+              <td>
+                <span class="badge badge-pill" [ngClass]="statusClass(p.status)">{{ statusLabel(p.status) }}</span>
+              </td>
+              <td class="d-none d-lg-table-cell text-muted small">{{ p.createdAt | date : 'dd/MM/yyyy HH:mm' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,139 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h1>Product Management</h1>
+      <p>Manage flash sale products, stock, availability, and lifecycle.</p>
+    </div>
+    <button class="primary-btn" (click)="createProduct()">+ Create Product</button>
+  </header>
+
+  <section class="filters">
+    <input
+      type="text"
+      placeholder="Search by name, description, category"
+      [(ngModel)]="filter.search"
+      (ngModelChange)="applyFilters()"
+    />
+
+    <select [(ngModel)]="filter.category" (ngModelChange)="applyFilters()">
+      <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
+    </select>
+
+    <select [(ngModel)]="filter.availability" (ngModelChange)="applyFilters()">
+      <option value="All">All availability</option>
+      <option value="In stock">In stock</option>
+      <option value="Out of stock">Out of stock</option>
+    </select>
+
+    <input
+      type="number"
+      min="0"
+      placeholder="Min stock"
+      [(ngModel)]="filter.minStock"
+      (ngModelChange)="applyFilters()"
+    />
+
+    <button class="ghost-btn" (click)="resetFilters()">Reset</button>
+  </section>
+
+  <section class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th class="sortable" (click)="setSort('name')">Product {{ getSortIndicator('name') }}</th>
+          <th class="sortable" (click)="setSort('category')">Category {{ getSortIndicator('category') }}</th>
+          <th class="sortable" (click)="setSort('price')">Original Price {{ getSortIndicator('price') }}</th>
+          <th>Final Price</th>
+          <th class="sortable" (click)="setSort('discountPercentage')">Discount {{ getSortIndicator('discountPercentage') }}</th>
+          <th class="sortable" (click)="setSort('stock')">Stock {{ getSortIndicator('stock') }}</th>
+          <th>Product Status</th>
+          <th>Flash Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of pagedProducts">
+          <td class="product-col">
+            <img *ngIf="product.images.length; else noImage" [src]="product.images[0]" [alt]="product.name" />
+            <ng-template #noImage>
+              <div class="no-image">No image</div>
+            </ng-template>
+            <div>
+              <strong>{{ product.name }}</strong>
+              <p>{{ product.description }}</p>
+            </div>
+          </td>
+          <td>
+            <span class="category-badge">{{ product.category }}</span>
+          </td>
+          <td>{{ product.price | currency: 'USD' }}</td>
+          <td>
+            <span *ngIf="product.finalPrice && product.finalPrice !== product.price" class="final-price">
+              {{ product.finalPrice | currency: 'USD' }}
+            </span>
+            <span *ngIf="!product.finalPrice || product.finalPrice === product.price" class="no-discount">-</span>
+          </td>
+          <td>{{ product.discountPercentage }}%</td>
+          <td>
+            <div class="stock-actions" [class.low-stock]="product.lowStockAlert">
+              <button (click)="decreaseStock(product)">-</button>
+              <span [class.warning]="product.lowStockAlert">{{ product.stock }}</span>
+              <button (click)="increaseStock(product)">+</button>
+            </div>
+            <span *ngIf="product.lowStockAlert" class="low-stock-badge">⚠ Low Stock</span>
+          </td>
+          <td>
+            <span class="product-status" [ngClass]="getProductStatusClass(product.productStatus)">
+              {{ product.productStatus || product.availability }}
+            </span>
+          </td>
+          <td>
+            <span class="flash-status-badge" [ngClass]="getFlashStatusClass(computeFlashStatus(product))">
+              {{ formatFlashStatus(computeFlashStatus(product)) }}
+            </span>
+          </td>
+          <td>
+            <div class="actions">
+              <button class="ghost-btn" (click)="viewDetails(product.id)">Details</button>
+              <button class="ghost-btn" (click)="editProduct(product.id)">Edit</button>
+              <button class="danger-btn" (click)="deleteProduct(product.id)">Delete</button>
+            </div>
+          </td>
+        </tr>
+
+        <tr *ngIf="!filteredProducts.length">
+          <td colspan="9" class="empty">No products match your filter criteria.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pagination" *ngIf="filteredProducts.length">
+      <div class="pagination-info">
+        <span>Page {{ currentPage }} / {{ totalPages }}</span>
+        <span>{{ filteredProducts.length }} product(s)</span>
+      </div>
+
+      <div class="pagination-actions">
+        <label>
+          Rows
+          <select [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange()">
+            <option *ngFor="let size of pageSizeOptions" [ngValue]="size">{{ size }}</option>
+          </select>
+        </label>
+
+        <button class="ghost-btn" (click)="previousPage()" [disabled]="currentPage === 1">Prev</button>
+
+        <button
+          class="ghost-btn"
+          *ngFor="let page of pageNumbers"
+          [class.active]="page === currentPage"
+          (click)="goToPage(page)"
+        >
+          {{ page }}
+        </button>
+
+        <button class="ghost-btn" (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+      </div>
+    </div>
+  </section>
+</section>

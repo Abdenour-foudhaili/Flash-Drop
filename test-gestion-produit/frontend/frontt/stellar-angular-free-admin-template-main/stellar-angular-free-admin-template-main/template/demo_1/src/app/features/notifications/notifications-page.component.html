@@ -1,0 +1,54 @@
+<section class="fd-page">
+  <header class="fd-page__header row align-items-start align-items-md-center">
+    <div class="col-md-8">
+      <h1 class="fd-page__title">Notifications</h1>
+      <p class="fd-page__subtitle">
+        Historique multi-canal (email, SMS, push) et codes de template. À relier au service Notification derrière l’API Gateway.
+      </p>
+    </div>
+    <div class="col-md-4 fd-page__actions text-md-right mt-3 mt-md-0">
+      <button type="button" class="btn btn-primary font-weight-semibold" (click)="onPrimaryAction()">
+        <i class="icon-envelope mr-2"></i>Nouvelle campagne
+      </button>
+    </div>
+  </header>
+
+  <div class="card fd-page__content grid-margin stretch-card">
+    <div class="card-body">
+      <div class="fd-page__toolbar d-flex flex-wrap align-items-center">
+        <h2 class="h5 mb-0 font-weight-bold">Messages récents</h2>
+        <span class="badge fd-badge-mock ml-auto">Données fictives</span>
+      </div>
+      <div class="table-responsive rounded border">
+        <table class="table table-hover mb-0">
+          <thead class="thead-light">
+            <tr>
+              <th>Canal</th>
+              <th>Sujet</th>
+              <th class="d-none d-md-table-cell">Template</th>
+              <th>Destinataire</th>
+              <th>Statut</th>
+              <th class="d-none d-lg-table-cell">Envoyé le</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let n of notifications">
+              <td>
+                <span class="badge badge-pill badge-outline-channel">{{ channelLabel(n.channel) }}</span>
+              </td>
+              <td>
+                <span class="d-block font-weight-medium">{{ n.subject }}</span>
+              </td>
+              <td class="d-none d-md-table-cell"><code class="small">{{ n.templateCode }}</code></td>
+              <td class="text-muted small">{{ n.recipient }}</td>
+              <td>
+                <span class="badge badge-pill" [ngClass]="statusClass(n.status)">{{ statusLabel(n.status) }}</span>
+              </td>
+              <td class="d-none d-lg-table-cell text-muted small">{{ n.sentAt | date : 'dd/MM/yyyy HH:mm' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

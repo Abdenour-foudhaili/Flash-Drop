@@ -1,0 +1,55 @@
+<section class="fd-page">
+  <header class="fd-page__header row align-items-start align-items-md-center">
+    <div class="col-md-8">
+      <h1 class="fd-page__title">Stocks</h1>
+      <p class="fd-page__subtitle">
+        Disponible, réservé et seuils par entrepôt. Les mouvements seront synchronisés avec le microservice Stock.
+      </p>
+    </div>
+    <div class="col-md-4 fd-page__actions text-md-right mt-3 mt-md-0">
+      <button type="button" class="btn btn-primary font-weight-semibold" (click)="onPrimaryAction()">
+        <i class="icon-arrow-down-circle mr-2"></i>Réception stock
+      </button>
+    </div>
+  </header>
+
+  <div class="card fd-page__content grid-margin stretch-card">
+    <div class="card-body">
+      <div class="fd-page__toolbar d-flex flex-wrap align-items-center">
+        <h2 class="h5 mb-0 font-weight-bold">Niveaux par SKU</h2>
+        <span class="badge fd-badge-mock ml-auto">Données fictives</span>
+      </div>
+      <div class="table-responsive rounded border">
+        <table class="table table-hover mb-0">
+          <thead class="thead-light">
+            <tr>
+              <th>SKU</th>
+              <th>Produit</th>
+              <th>Entrepôt</th>
+              <th class="text-right">Dispo</th>
+              <th class="text-right d-none d-md-table-cell">Réservé</th>
+              <th class="text-right d-none d-lg-table-cell">Seuil</th>
+              <th>Santé</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let s of stocks">
+              <td class="font-weight-semibold text-nowrap">{{ s.sku }}</td>
+              <td>{{ s.productName }}</td>
+              <td>
+                <span class="d-block font-weight-medium">{{ s.warehouseName }}</span>
+                <small class="text-muted">{{ s.warehouseCode }}</small>
+              </td>
+              <td class="text-right font-weight-medium">{{ s.quantityAvailable }}</td>
+              <td class="text-right d-none d-md-table-cell">{{ s.quantityReserved }}</td>
+              <td class="text-right d-none d-lg-table-cell">{{ s.reorderThreshold }}</td>
+              <td>
+                <span class="badge badge-pill" [ngClass]="healthClass(s.health)">{{ healthLabel(s.health) }}</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

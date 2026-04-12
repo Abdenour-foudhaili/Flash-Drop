@@ -1,0 +1,40 @@
+<section class="details-page" *ngIf="product; else notFound">
+  <button class="ghost-btn" (click)="backToList()">← Back</button>
+
+  <div class="details-header">
+    <h1>{{ product.name }}</h1>
+    <button class="primary-btn" (click)="edit()">Edit Product</button>
+  </div>
+
+  <div class="meta-grid">
+    <div><strong>ID:</strong> {{ product.id }}</div>
+    <div><strong>Category:</strong> {{ product.category }}</div>
+    <div><strong>Price:</strong> {{ product.price | currency: 'USD' }}</div>
+    <div><strong>Discount:</strong> {{ product.discountPercentage }}%</div>
+    <div><strong>Stock:</strong> {{ product.stock }}</div>
+    <div><strong>Availability:</strong> {{ product.availability }}</div>
+    <div><strong>Start:</strong> {{ product.startDate | date: 'medium' }}</div>
+    <div><strong>End:</strong> {{ product.endDate | date: 'medium' }}</div>
+    <div><strong>Created:</strong> {{ product.createdAt | date: 'medium' }}</div>
+    <div><strong>Updated:</strong> {{ product.updatedAt | date: 'medium' }}</div>
+  </div>
+
+  <section class="description">
+    <h2>Description</h2>
+    <p>{{ product.description }}</p>
+  </section>
+
+  <section class="gallery" *ngIf="product.images.length">
+    <h2>Images</h2>
+    <div class="images">
+      <img *ngFor="let image of product.images" [src]="image" [alt]="product.name" />
+    </div>
+  </section>
+</section>
+
+<ng-template #notFound>
+  <section class="details-page">
+    <p>Product not found.</p>
+    <button class="ghost-btn" (click)="backToList()">Back to Product List</button>
+  </section>
+</ng-template>

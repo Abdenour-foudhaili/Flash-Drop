@@ -1,0 +1,100 @@
+<section class="form-page">
+  <h1>{{ isEditMode ? 'Edit Product' : 'Create Product' }}</h1>
+
+  <form [formGroup]="productForm" (ngSubmit)="save()">
+    <div class="grid">
+      <label>
+        Name
+        <input formControlName="name" type="text" placeholder="Product name" />
+        <small class="error" *ngIf="productForm.get('name')?.touched && productForm.get('name')?.errors?.required">Name is required.</small>
+        <small class="error" *ngIf="productForm.get('name')?.touched && productForm.get('name')?.errors?.minlength">Name must contain at least 2 characters.</small>
+        <small class="error" *ngIf="productForm.get('name')?.touched && productForm.get('name')?.errors?.maxlength">Name must contain at most 120 characters.</small>
+      </label>
+
+      <label>
+        Category
+        <select formControlName="category">
+          <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
+        </select>
+        <small class="error" *ngIf="productForm.get('category')?.touched && productForm.get('category')?.errors?.required">Category is required.</small>
+      </label>
+
+      <label>
+        Price
+        <input formControlName="price" type="number" min="0" step="0.01" />
+        <small class="error" *ngIf="productForm.get('price')?.touched && productForm.get('price')?.errors?.required">Price is required.</small>
+        <small class="error" *ngIf="productForm.get('price')?.touched && productForm.get('price')?.errors?.min">Price must be greater than 0.</small>
+      </label>
+
+      <label>
+        Stock
+        <input formControlName="stock" type="number" min="0" />
+        <small class="error" *ngIf="productForm.get('stock')?.touched && productForm.get('stock')?.errors?.required">Stock is required.</small>
+        <small class="error" *ngIf="productForm.get('stock')?.touched && productForm.get('stock')?.errors?.min">Stock must be greater than 0.</small>
+      </label>
+
+      <label>
+        Discount (%)
+        <input formControlName="discountPercentage" type="number" min="0" max="100" />
+        <small class="error" *ngIf="productForm.get('discountPercentage')?.touched && productForm.get('discountPercentage')?.errors?.required">Discount is required.</small>
+        <small class="error" *ngIf="productForm.get('discountPercentage')?.touched && (productForm.get('discountPercentage')?.errors?.min || productForm.get('discountPercentage')?.errors?.max)">Discount must be between 0 and 100.</small>
+      </label>
+
+      <label>
+        Flash Start Date
+        <input formControlName="startDate" type="date" />
+        <small class="error" *ngIf="productForm.get('startDate')?.touched && productForm.get('startDate')?.errors?.required">Start date is required.</small>
+      </label>
+
+      <label>
+        Flash End Date
+        <input formControlName="endDate" type="date" />
+        <small class="error" *ngIf="productForm.get('endDate')?.touched && productForm.get('endDate')?.errors?.required">End date is required.</small>
+      </label>
+
+      <label>
+        Flash Status
+        <div class="flash-status-preview">
+          <span [ngClass]="getFlashStatusClass()">{{ getFlashStatusLabel() }}</span>
+          <small class="flash-hint">Calculated automatically from dates and stock</small>
+        </div>
+      </label>
+    </div>
+
+    <small class="error" *ngIf="productForm.touched && productForm.errors?.dateRange">
+      Flash start date must be before or equal to flash end date.
+    </small>
+
+    <label class="full-width">
+      Description
+      <textarea formControlName="description" rows="5" placeholder="Product description"></textarea>
+      <small class="error" *ngIf="productForm.get('description')?.touched && productForm.get('description')?.errors?.required">Description is required.</small>
+      <small class="error" *ngIf="productForm.get('description')?.touched && productForm.get('description')?.errors?.minlength">Description must contain at least 5 characters.</small>
+      <small class="error" *ngIf="productForm.get('description')?.touched && productForm.get('description')?.errors?.maxlength">Description must contain at most 1500 characters.</small>
+    </label>
+
+    <section class="upload">
+      <label class="full-width">
+        Upload product images
+        <input type="file" multiple accept="image/*" (change)="onImagesSelected($event)" />
+      </label>
+      <small class="error" *ngIf="imageError">{{ imageError }}</small>
+
+      <div class="image-grid" *ngIf="imagePreviews.length">
+        <article *ngFor="let image of imagePreviews; let i = index">
+          <img [src]="image" alt="Product image preview" />
+          <button type="button" class="danger-btn" (click)="removeImage(i)">Remove</button>
+        </article>
+      </div>
+    </section>
+
+    <div class="error-box" *ngIf="apiError">{{ apiError }}</div>
+
+    <div class="actions">
+      <button type="button" class="ghost-btn" (click)="cancel()">Cancel</button>
+      <button type="submit" class="primary-btn">
+        {{ isEditMode ? 'Update Product' : 'Create Product' }}
+      </button>
+    </div>
+  </form>
+</section>

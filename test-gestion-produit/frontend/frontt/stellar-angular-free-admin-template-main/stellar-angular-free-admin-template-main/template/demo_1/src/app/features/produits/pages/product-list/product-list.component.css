@@ -1,0 +1,389 @@
+.page {
+  padding: 24px;
+  font-family: Arial, sans-serif;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.page-header h1 {
+  margin: 0;
+}
+
+.page-header p {
+  margin: 8px 0 0;
+  color: #4f4f4f;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.filters input,
+.filters select,
+.filters button {
+  padding: 10px;
+  border: 1px solid #d7d7d7;
+  border-radius: 8px;
+}
+
+.table-wrapper {
+  background: #fff;
+  border: 1px solid #ececec;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #f1f1f1;
+  vertical-align: top;
+}
+
+th {
+  background: #fafafa;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: #666;
+}
+
+th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+th.sortable:hover {
+  color: #1d4ed8;
+}
+
+.product-col {
+  display: flex;
+  gap: 10px;
+  max-width: 360px;
+}
+
+.product-col img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.no-image {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  border: 1px dashed #cfcfcf;
+  background: #f8f8f8;
+  color: #777;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.product-col p {
+  margin: 6px 0 0;
+  color: #4f4f4f;
+  font-size: 13px;
+}
+
+.stock-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stock-actions button {
+  border: 1px solid #ccc;
+  background: #fff;
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+}
+
+.status {
+  display: inline-block;
+  border-radius: 100px;
+  padding: 4px 10px;
+  background: #e8f5e9;
+  color: #1f7a1f;
+  font-size: 12px;
+}
+
+.status.out {
+  background: #ffecec;
+  color: #b42318;
+}
+
+/* Final Price Styling */
+.final-price {
+  font-weight: bold;
+  color: #059669;
+  font-size: 14px;
+}
+
+.no-discount {
+  color: #999;
+  font-size: 12px;
+}
+
+/* Low Stock Alert */
+.low-stock-badge {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 8px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 11px;
+  border-radius: 100px;
+  font-weight: 500;
+}
+
+.stock-actions span.warning {
+  color: #dc2626;
+  font-weight: bold;
+}
+
+/* Product Status Badges */
+.product-status {
+  display: inline-block;
+  border-radius: 100px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-flash {
+  background: #fee2e2;
+  color: #991b1b;
+  animation: pulse 2s infinite;
+}
+
+.status-out {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.status-expired {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-draft {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.status-archived {
+  background: #fce7f3;
+  color: #9d174d;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Flash Sale Status Badges */
+.flash-status-badge {
+  display: inline-block;
+  border-radius: 100px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* NOT_STARTED - Gray badge */
+.flash-status-not-started {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+/* ACTIVE - Green badge */
+.flash-status-active {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+/* EXPIRED - Red badge */
+.flash-status-expired {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* OUT_OF_STOCK - Orange badge */
+.flash-status-out {
+  background: #ffedd5;
+  color: #9a3412;
+  border: 1px solid #fdba74;
+}
+
+/* N/A - no flash sale configured */
+.flash-status-none {
+  background: transparent;
+  color: #d1d5db;
+  font-size: 11px;
+}
+
+/* Legacy Flash Sale Badges (for backward compatibility) */
+.flash-sale-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.flash-badge {
+  display: inline-block;
+  border-radius: 100px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.flash-badge.active {
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  color: white;
+  animation: flash-pulse 1.5s infinite;
+}
+
+.flash-badge.scheduled {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.flash-badge.ended {
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+.flash-sale-info .dates {
+  color: #6b7280;
+  font-size: 11px;
+}
+
+@keyframes flash-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.category-badge {
+  display: inline-block;
+  border-radius: 100px;
+  padding: 4px 10px;
+  background: #eef4ff;
+  color: #2458d3;
+  font-size: 12px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.primary-btn,
+.ghost-btn,
+.danger-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: #0f62fe;
+  color: #fff;
+}
+
+.ghost-btn {
+  background: #f5f5f5;
+}
+
+.danger-btn {
+  background: #fee4e2;
+  color: #b42318;
+}
+
+.empty {
+  text-align: center;
+  padding: 32px;
+  color: #666;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-top: 1px solid #f1f1f1;
+}
+
+.pagination-info {
+  display: flex;
+  gap: 12px;
+  color: #555;
+  font-size: 13px;
+}
+
+.pagination-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagination-actions label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #555;
+}
+
+.pagination-actions select {
+  border: 1px solid #d7d7d7;
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+
+.pagination-actions .ghost-btn.active {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.pagination-actions .ghost-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 1200px) {
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+}

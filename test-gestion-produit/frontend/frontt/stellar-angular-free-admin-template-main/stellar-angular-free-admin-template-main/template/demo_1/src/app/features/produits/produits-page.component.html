@@ -1,0 +1,61 @@
+<section class="fd-page">
+  <header class="fd-page__header row align-items-start align-items-md-center">
+    <div class="col-md-8">
+      <h1 class="fd-page__title">Produits</h1>
+      <p class="fd-page__subtitle">
+        Catalogue e-commerce : prix, TVA, éligibilité aux ventes flash. Données mock alignées sur le futur service Produit.
+      </p>
+    </div>
+    <div class="col-md-4 fd-page__actions text-md-right mt-3 mt-md-0">
+      <button type="button" class="btn btn-primary font-weight-semibold" (click)="onPrimaryAction()">
+        <i class="icon-plus mr-2"></i>Nouveau produit
+      </button>
+    </div>
+  </header>
+
+  <div class="card fd-page__content grid-margin stretch-card">
+    <div class="card-body">
+      <div class="fd-page__toolbar d-flex flex-wrap align-items-center">
+        <h2 class="h5 mb-0 font-weight-bold">Inventaire</h2>
+        <span class="badge fd-badge-mock ml-auto">Données fictives</span>
+      </div>
+      <div class="table-responsive rounded border">
+        <table class="table table-hover mb-0">
+          <thead class="thead-light">
+            <tr>
+              <th>SKU</th>
+              <th>Produit</th>
+              <th>Catégorie</th>
+              <th class="text-right">Prix TTC</th>
+              <th>Statut</th>
+              <th>Flash</th>
+              <th class="d-none d-lg-table-cell">Mise à jour</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of products">
+              <td class="font-weight-semibold text-nowrap">{{ p.sku }}</td>
+              <td>
+                <span class="d-block font-weight-medium">{{ p.name }}</span>
+                <small class="text-muted d-none d-md-inline">{{ p.shortDescription }}</small>
+              </td>
+              <td>{{ p.category }}</td>
+              <td class="text-right text-nowrap">
+                {{ p.priceTtc | number : '1.2-2' }} {{ p.currency }}
+              </td>
+              <td>
+                <span class="badge badge-pill" [ngClass]="statusClass(p.status)">{{ statusLabel(p.status) }}</span>
+              </td>
+              <td>
+                <span class="badge badge-pill" [ngClass]="p.flashEligible ? 'badge-warning' : 'badge-light text-muted'">
+                  {{ p.flashEligible ? 'Oui' : 'Non' }}
+                </span>
+              </td>
+              <td class="d-none d-lg-table-cell text-muted small">{{ p.updatedAt | date : 'dd/MM/yyyy HH:mm' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,82 @@
+<nav class="sidebar sidebar-offcanvas" id="sidebar">
+  <ul class="nav">
+    <li class="nav-item navbar-brand-mini-wrapper">
+      <a class="nav-link navbar-brand brand-logo-mini flashdrop-mini-brand" routerLink="/dashboard" title="FlashDrop">
+        <span class="flashdrop-mini-text">FD</span>
+      </a>
+    </li>
+    <li class="nav-item nav-profile">
+      <a href="#" class="nav-link">
+        <div class="profile-image">
+          <img class="img-xs rounded-circle" src="assets/images/faces/face8.jpg" alt="Profil">
+          <div class="dot-indicator bg-success"></div>
+        </div>
+        <div class="text-wrapper">
+          <p class="profile-name">Équipe FlashDrop</p>
+          <p class="designation">Administration</p>
+        </div>
+        <div class="icon-container">
+          <i class="icon-bubbles"></i>
+          <div class="dot-indicator bg-danger"></div>
+        </div>
+      </a>
+    </li>
+    <li class="nav-item nav-category">
+      <span class="nav-link">FlashDrop</span>
+    </li>
+    <li class="nav-item" [ngClass]="{ active: dashboard.isActive }">
+      <a class="nav-link" routerLink="/dashboard" routerLinkActive #dashboard="routerLinkActive" [routerLinkActiveOptions]="{ exact: true }">
+        <span class="menu-title">Dashboard</span>
+        <i class="icon-screen-desktop menu-icon"></i>
+      </a>
+    </li>
+    <li class="nav-item" routerLinkActive="active">
+      <a class="nav-link" routerLink="/produits">
+        <span class="menu-title">Produits</span>
+        <i class="icon-grid menu-icon"></i>
+      </a>
+    </li>
+    <li class="nav-item" routerLinkActive="active">
+      <a class="nav-link" routerLink="/stocks">
+        <span class="menu-title">Stocks</span>
+        <i class="icon-layers menu-icon"></i>
+      </a>
+    </li>
+    <li class="nav-item" routerLinkActive="active">
+      <a class="nav-link" routerLink="/commandes">
+        <span class="menu-title">Commandes</span>
+        <i class="icon-basket-loaded menu-icon"></i>
+      </a>
+    </li>
+    <li class="nav-item" routerLinkActive="active">
+      <a class="nav-link" routerLink="/paiements">
+        <span class="menu-title">Paiements</span>
+        <i class="icon-wallet menu-icon"></i>
+      </a>
+    </li>
+    <li class="nav-item" routerLinkActive="active">
+      <a class="nav-link" routerLink="/notifications">
+        <span class="menu-title">Notifications</span>
+        <i class="icon-speech menu-icon"></i>
+      </a>
+    </li>
+    <li class="nav-item" routerLinkActive="active">
+      <a class="nav-link" routerLink="/utilisateurs">
+        <span class="menu-title">Utilisateurs</span>
+        <i class="icon-user menu-icon"></i>
+      </a>
+    </li>
+    <li class="nav-item" routerLinkActive="active">
+      <a class="nav-link" routerLink="/ventes-flash">
+        <span class="menu-title">Ventes Flash</span>
+        <i class="icon-energy menu-icon"></i>
+      </a>
+    </li>
+    <li class="nav-item" routerLinkActive="active">
+      <a class="nav-link" routerLink="/parametres">
+        <span class="menu-title">Paramètres</span>
+        <i class="icon-settings menu-icon"></i>
+      </a>
+    </li>
+  </ul>
+</nav>

@@ -1,0 +1,58 @@
+/* Mise en page commune des écrans métier FlashDrop */
+.fd-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.fd-page__header {
+  margin-bottom: 1.5rem;
+}
+
+.fd-page__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  letter-spacing: -0.02em;
+}
+
+.fd-page__subtitle {
+  color: #6c7383;
+  font-size: 0.95rem;
+  margin-bottom: 0;
+  max-width: 42rem;
+}
+
+.fd-page__actions .btn {
+  min-width: 10rem;
+}
+
+@media (max-width: 767.98px) {
+  .fd-page__actions {
+    width: 100%;
+  }
+
+  .fd-page__actions .btn {
+    width: 100%;
+  }
+}
+
+.fd-page__content.card {
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 24px rgba(17, 17, 17, 0.04);
+}
+
+.fd-page__toolbar {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.fd-badge-mock {
+  border: 1px solid rgba(100, 105, 223, 0.45);
+  color: #6469df;
+  background: transparent;
+  font-weight: 600;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}

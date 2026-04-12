@@ -1,0 +1,70 @@
+<section class="fd-page">
+  <header class="fd-page__header row align-items-start align-items-md-center">
+    <div class="col-md-8">
+      <h1 class="fd-page__title">Paramètres</h1>
+      <p class="fd-page__subtitle">
+        Préférences plateforme et rappels d’intégration (Gateway, Keycloak, Eureka). Aucune persistance pour l’instant.
+      </p>
+    </div>
+    <div class="col-md-4 fd-page__actions text-md-right mt-3 mt-md-0">
+      <button type="button" class="btn btn-primary font-weight-semibold" (click)="onPrimaryAction()">
+        <i class="icon-check mr-2"></i>Enregistrer
+      </button>
+    </div>
+  </header>
+
+  <div class="row">
+    <div class="col-lg-8">
+      <div class="card fd-page__content grid-margin stretch-card">
+        <div class="card-body">
+          <div class="fd-page__toolbar d-flex flex-wrap align-items-center">
+            <h2 class="h5 mb-0 font-weight-bold">Intégration</h2>
+            <span class="badge fd-badge-mock ml-auto">Local uniquement</span>
+          </div>
+          <form class="forms-sample" (ngSubmit)="$event.preventDefault()">
+            <div class="form-group">
+              <label class="font-weight-semibold">URL API Gateway</label>
+              <input type="text" class="form-control" name="gw" [(ngModel)]="gatewayUrl" />
+            </div>
+            <div class="form-group">
+              <label class="font-weight-semibold">Realm Keycloak</label>
+              <input type="text" class="form-control" name="realm" [(ngModel)]="keycloakRealm" />
+            </div>
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label class="font-weight-semibold">Devise par défaut</label>
+                <input type="text" class="form-control" name="cur" [(ngModel)]="defaultCurrency" />
+              </div>
+              <div class="form-group col-md-6">
+                <label class="font-weight-semibold">Seuil stock critique (défaut)</label>
+                <input type="number" class="form-control" name="low" [(ngModel)]="lowStockDefault" />
+              </div>
+            </div>
+            <div class="form-check mb-0">
+              <label class="form-check-label">
+                <input type="checkbox" class="form-check-input" name="payfail" [(ngModel)]="notifyOnPaymentFailure" />
+                Notifier les ops en cas d’échec paiement
+                <i class="input-helper"></i>
+              </label>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card border-0 bg-light grid-margin stretch-card h-100">
+        <div class="card-body">
+          <h3 class="h6 font-weight-bold mb-3">Microservices cibles</h3>
+          <p class="small text-muted mb-3">
+            Produit, Stock, Commande, Paiement, Notification, Utilisateur — découverte via Eureka, sécurité Keycloak.
+          </p>
+          <ul class="list-unstyled small mb-0">
+            <li class="mb-2"><i class="icon-check text-success mr-2"></i>Point d’entrée unique : Gateway</li>
+            <li class="mb-2"><i class="icon-check text-success mr-2"></i>Données UI : dossier <code>mock/</code></li>
+            <li><i class="icon-check text-success mr-2"></i>Pas d’appel HTTP pour le moment</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
