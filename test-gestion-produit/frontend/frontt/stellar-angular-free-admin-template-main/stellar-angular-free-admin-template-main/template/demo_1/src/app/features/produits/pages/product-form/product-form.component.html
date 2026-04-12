@@ -27,13 +27,6 @@
       </label>
 
       <label>
-        Stock
-        <input formControlName="stock" type="number" min="0" />
-        <small class="error" *ngIf="productForm.get('stock')?.touched && productForm.get('stock')?.errors?.required">Stock is required.</small>
-        <small class="error" *ngIf="productForm.get('stock')?.touched && productForm.get('stock')?.errors?.min">Stock must be greater than 0.</small>
-      </label>
-
-      <label>
         Discount (%)
         <input formControlName="discountPercentage" type="number" min="0" max="100" />
         <small class="error" *ngIf="productForm.get('discountPercentage')?.touched && productForm.get('discountPercentage')?.errors?.required">Discount is required.</small>

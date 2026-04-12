@@ -50,21 +50,6 @@ public interface ProductService {
     void deleteProduct(Long id);
 
     /**
-     * Update product stock
-     */
-    ProductResponseDTO updateStock(Long id, StockUpdateDTO stockUpdateDTO);
-
-    /**
-     * Check and update flash sale status for all products
-     */
-    void checkAndUpdateFlashSaleStatus();
-
-    /**
-     * Get products with low stock
-     */
-    List<ProductResponseDTO> getLowStockProducts();
-
-    /**
      * Get products by category
      */
     List<ProductResponseDTO> getProductsByCategory(String category);
@@ -75,17 +60,7 @@ public interface ProductService {
     List<ProductResponseDTO> searchProducts(String searchTerm);
 
     /**
-     * Reserve stock for an order (communicates with Stock Service)
+     * Check and update flash sale status for all products
      */
-    boolean reserveStock(Long productId, Integer quantity);
-
-    /**
-     * Release reserved stock
-     */
-    boolean releaseStock(Long productId, Integer quantity);
-
-    /**
-     * Confirm stock deduction after successful order
-     */
-    boolean confirmStockDeduction(Long productId, Integer quantity);
+    void checkAndUpdateFlashSaleStatus();
 }

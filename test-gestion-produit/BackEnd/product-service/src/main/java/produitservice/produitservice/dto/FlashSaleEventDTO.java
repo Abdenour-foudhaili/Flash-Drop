@@ -19,7 +19,6 @@ public class FlashSaleEventDTO {
     private BigDecimal originalPrice;
     private BigDecimal finalPrice;
     private Integer discountPercentage;
-    private Integer stock;
     private OffsetDateTime flashStartDate;
     private OffsetDateTime flashEndDate;
     private OffsetDateTime eventTimestamp;
@@ -39,7 +38,6 @@ public class FlashSaleEventDTO {
         this.originalPrice = builder.originalPrice;
         this.finalPrice = builder.finalPrice;
         this.discountPercentage = builder.discountPercentage;
-        this.stock = builder.stock;
         this.flashStartDate = builder.flashStartDate;
         this.flashEndDate = builder.flashEndDate;
         this.eventTimestamp = OffsetDateTime.now();
@@ -55,7 +53,6 @@ public class FlashSaleEventDTO {
         private BigDecimal originalPrice;
         private BigDecimal finalPrice;
         private Integer discountPercentage;
-        private Integer stock;
         private OffsetDateTime flashStartDate;
         private OffsetDateTime flashEndDate;
         private String message;
@@ -92,11 +89,6 @@ public class FlashSaleEventDTO {
 
         public Builder discountPercentage(Integer discountPercentage) {
             this.discountPercentage = discountPercentage;
-            return this;
-        }
-
-        public Builder stock(Integer stock) {
-            this.stock = stock;
             return this;
         }
 
@@ -170,21 +162,8 @@ public class FlashSaleEventDTO {
         this.finalPrice = finalPrice;
     }
 
-    public Integer getDiscountPercentage() {
-        return discountPercentage;
-    }
-
-    public void setDiscountPercentage(Integer discountPercentage) {
-        this.discountPercentage = discountPercentage;
-    }
-
-    public Integer getStock() {
-        return stock;
-    }
-
-    public void setStock(Integer stock) {
-        this.stock = stock;
-    }
+    public Integer getDiscountPercentage() { return discountPercentage; }
+    public void setDiscountPercentage(Integer discountPercentage) { this.discountPercentage = discountPercentage; }
 
     public OffsetDateTime getFlashStartDate() {
         return flashStartDate;

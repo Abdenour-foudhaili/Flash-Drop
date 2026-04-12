@@ -21,7 +21,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
   pageSize = 5;
   totalPages = 1;
 
-  sortField: 'name' | 'category' | 'price' | 'discountPercentage' | 'stock' = 'name';
+  sortField: 'name' | 'category' | 'price' | 'discountPercentage' = 'name';
   sortDirection: 'asc' | 'desc' = 'asc';
 
   filter: CatalogProductFilter = {
@@ -82,10 +82,9 @@ export class ProductListComponent implements OnInit, OnDestroy {
 
       const matchesCategory = this.filter.category === 'All' || product.category === this.filter.category;
 
-      const matchesAvailability =
-        this.filter.availability === 'All' || product.availability === this.filter.availability;
+      const matchesAvailability = true; // availability removed
 
-      const matchesMinStock = this.filter.minStock === null || product.stock >= this.filter.minStock;
+      const matchesMinStock = true; // stock removed
 
       return matchesSearch && matchesCategory && matchesAvailability && matchesMinStock;
     });
@@ -99,7 +98,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
     this.updatePagedProducts();
   }
 
-  setSort(field: 'name' | 'category' | 'price' | 'discountPercentage' | 'stock'): void {
+  setSort(field: 'name' | 'category' | 'price' | 'discountPercentage'): void {
     if (this.sortField === field) {
       this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
     } else {
@@ -147,7 +146,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
     return Array.from({ length: this.totalPages }, (_, index) => index + 1);
   }
 
-  getSortIndicator(field: 'name' | 'category' | 'price' | 'discountPercentage' | 'stock'): string {
+  getSortIndicator(field: 'name' | 'category' | 'price' | 'discountPercentage'): string {
     if (this.sortField !== field) {
       return '↕';
     }
@@ -179,14 +178,11 @@ export class ProductListComponent implements OnInit, OnDestroy {
    * Compute flash sale status dynamically from dates and stock
    * Mirrors backend logic in Product.checkFlashSaleStatus()
    */
-  computeFlashStatus(product: CatalogProduct): FlashSaleStatus {
-    if (!product.stock || product.stock <= 0) return 'OUT_OF_STOCK';
+  computeFlashStatus(product: CatalogProduct): FlashSaleStatus | 'N/A' {
     if (!product.flashStartDate || !product.flashEndDate) return 'N/A' as any;
-
     const now = new Date();
     const start = new Date(product.flashStartDate);
     const end = new Date(product.flashEndDate);
-
     if (now < start) return 'NOT_STARTED';
     if (now > end) return 'EXPIRED';
     return 'ACTIVE';
@@ -233,18 +229,6 @@ export class ProductListComponent implements OnInit, OnDestroy {
     }
   }
 
-  decreaseStock(product: CatalogProduct): void {
-    if (product.stock <= 1) {
-      return;
-    }
-
-    this.productService.updateStock(product.id, product.stock - 1).subscribe();
-  }
-
-  increaseStock(product: CatalogProduct): void {
-    this.productService.updateStock(product.id, product.stock + 1).subscribe();
-  }
-
   resetFilters(): void {
     this.filter = {
       search: '',
@@ -278,22 +262,12 @@ export class ProductListComponent implements OnInit, OnDestroy {
     });
   }
 
-  private getSortValue(
-    product: CatalogProduct,
-    field: 'name' | 'category' | 'price' | 'discountPercentage' | 'stock'
-  ): string | number {
+  private getSortValue(product: CatalogProduct, field: 'name' | 'category' | 'price' | 'discountPercentage'): string | number {
     switch (field) {
-      case 'price':
-        return Number(product.price || 0);
-      case 'discountPercentage':
-        return Number(product.discountPercentage || 0);
-      case 'stock':
-        return Number(product.stock || 0);
-      case 'category':
-        return String(product.category || '').toLowerCase();
-      case 'name':
-      default:
-        return String(product.name || '').toLowerCase();
+      case 'price': return Number(product.price || 0);
+      case 'discountPercentage': return Number(product.discountPercentage || 0);
+      case 'category': return String(product.category || '').toLowerCase();
+      default: return String(product.name || '').toLowerCase();
     }
   }
 

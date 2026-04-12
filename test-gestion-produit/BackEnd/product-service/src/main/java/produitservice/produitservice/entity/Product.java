@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Instant;
 import java.time.OffsetDateTime;
-import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -49,9 +48,6 @@ public class Product {
 
     @Column(nullable = false, precision = 19, scale = 2)
     private BigDecimal price;
-
-    @Column(nullable = false)
-    private Integer stock;
 
     @Column(length = 120)
     private String category;
@@ -113,96 +109,29 @@ public class Product {
     }
 
     /**
-     * Check and determine the dynamic flash sale status.
-     * This method computes the status based on:
-     * 1. Stock level (priority: if stock == 0 → OUT_OF_STOCK)
-     * 2. Current date vs flash sale dates (compared in UTC to avoid timezone issues)
-     *
-     * Business Rules:
-     * - If stock == 0 → OUT_OF_STOCK (overrides everything)
-     * - If current date < flashStartDate → NOT_STARTED
-     * - If current date > flashEndDate → EXPIRED
-     * - If flashStartDate <= current date <= flashEndDate → ACTIVE
-     *
-     * TIMEZONE HANDLING:
-     * All dates are converted to UTC (Instant) before comparison to ensure
-     * consistent behavior regardless of how dates were stored or the system's timezone.
-     *
-     * @return computed FlashSaleStatus (not persisted, calculated in real-time)
+     * Check and determine the dynamic flash sale status based on dates only.
      */
     public FlashSaleStatus checkFlashSaleStatus() {
-        // Priority 1: Check stock - OUT_OF_STOCK overrides all other statuses
-        if (stock == null || stock <= 0) {
-            logger.debug("Product {} flash status: OUT_OF_STOCK (stock={})", this.id, this.stock);
-            return FlashSaleStatus.OUT_OF_STOCK;
-        }
-
-        // If no flash sale dates defined, treat as NOT_STARTED
         if (flashStartDate == null || flashEndDate == null) {
-            logger.debug("Product {} flash status: NOT_STARTED (dates not defined)", this.id);
             return FlashSaleStatus.NOT_STARTED;
         }
-
-        // Get current time in UTC to avoid timezone issues
         Instant nowUtc = Instant.now();
         Instant startUtc = flashStartDate.toInstant();
         Instant endUtc = flashEndDate.toInstant();
-
-        // Debug logging for troubleshooting date/time issues
-        if (logger.isDebugEnabled()) {
-            logger.debug("Flash Sale Status Check for Product {}:", this.id);
-            logger.debug("  Now (UTC): {}", nowUtc);
-            logger.debug("  Start (UTC): {}", startUtc);
-            logger.debug("  End (UTC): {}", endUtc);
-            logger.debug("  Start (Original): {}", flashStartDate);
-            logger.debug("  End (Original): {}", flashEndDate);
-            logger.debug("  Stock: {}", stock);
-        }
-
-        // Priority 2: Check date ranges using UTC instants
-        if (nowUtc.isBefore(startUtc)) {
-            logger.debug("Product {} flash status: NOT_STARTED (now={} < start={})",
-                this.id, nowUtc, startUtc);
-            return FlashSaleStatus.NOT_STARTED;
-        } else if (nowUtc.isAfter(endUtc)) {
-            logger.debug("Product {} flash status: EXPIRED (now={} > end={})",
-                this.id, nowUtc, endUtc);
-            return FlashSaleStatus.EXPIRED;
-        } else {
-            logger.debug("Product {} flash status: ACTIVE (start={} <= now={} <= end={})",
-                this.id, startUtc, nowUtc, endUtc);
-            return FlashSaleStatus.ACTIVE;
-        }
+        if (nowUtc.isBefore(startUtc)) return FlashSaleStatus.NOT_STARTED;
+        else if (nowUtc.isAfter(endUtc)) return FlashSaleStatus.EXPIRED;
+        else return FlashSaleStatus.ACTIVE;
     }
 
-    /**
-     * Alternative method that accepts a specific time for testing purposes.
-     * Useful for unit tests and debugging specific date scenarios.
-     *
-     * @param referenceTime the time to use as "now" (in UTC)
-     * @return computed FlashSaleStatus
-     */
     public FlashSaleStatus checkFlashSaleStatus(Instant referenceTime) {
-        // Priority 1: Check stock
-        if (stock == null || stock <= 0) {
-            return FlashSaleStatus.OUT_OF_STOCK;
-        }
-
-        // If no flash sale dates defined
         if (flashStartDate == null || flashEndDate == null) {
             return FlashSaleStatus.NOT_STARTED;
         }
-
         Instant startUtc = flashStartDate.toInstant();
         Instant endUtc = flashEndDate.toInstant();
-
-        if (referenceTime.isBefore(startUtc)) {
-            return FlashSaleStatus.NOT_STARTED;
-        } else if (referenceTime.isAfter(endUtc)) {
-            return FlashSaleStatus.EXPIRED;
-        } else {
-            return FlashSaleStatus.ACTIVE;
-        }
+        if (referenceTime.isBefore(startUtc)) return FlashSaleStatus.NOT_STARTED;
+        else if (referenceTime.isAfter(endUtc)) return FlashSaleStatus.EXPIRED;
+        else return FlashSaleStatus.ACTIVE;
     }
 
     /**
@@ -213,31 +142,12 @@ public class Product {
         this.flashSaleStatus = checkFlashSaleStatus();
     }
 
-    /**
-     * Update product status based on stock and flash sale status
-     */
     public void updateProductStatus() {
-        // First check stock
-        if (stock == null || stock <= 0) {
-            this.productStatus = ProductStatus.OUT_OF_STOCK;
-            return;
-        }
-
-        // Check flash sale status and update product status accordingly
         FlashSaleStatus currentFlashStatus = checkFlashSaleStatus();
-
         switch (currentFlashStatus) {
-            case ACTIVE:
-                this.productStatus = ProductStatus.FLASH_SALE;
-                break;
-            case EXPIRED:
-                this.productStatus = ProductStatus.EXPIRED;
-                break;
-            case NOT_STARTED:
-            case OUT_OF_STOCK:
-            default:
-                this.productStatus = ProductStatus.ACTIVE;
-                break;
+            case ACTIVE:   this.productStatus = ProductStatus.FLASH_SALE; break;
+            case EXPIRED:  this.productStatus = ProductStatus.EXPIRED; break;
+            default:       this.productStatus = ProductStatus.ACTIVE; break;
         }
     }
 
@@ -245,7 +155,7 @@ public class Product {
      * Check if stock is low (below threshold)
      */
     public boolean isLowStock() {
-        return stock != null && stock > 0 && stock <= lowStockThreshold;
+        return false;
     }
 
     /**
@@ -260,56 +170,22 @@ public class Product {
         OffsetDateTime now = OffsetDateTime.now();
         this.createdAt = now;
         this.updatedAt = now;
-        
-        // Initialize default values
-        if (this.stock == null) {
-            this.stock = 0;
-        }
-        if (this.discountPercentage == null) {
-            this.discountPercentage = 0;
-        }
-        if (this.images == null) {
-            this.images = new ArrayList<>();
-        }
-        if (this.lowStockThreshold == null) {
-            this.lowStockThreshold = 10;
-        }
-        
-        // Update statuses
+        if (this.discountPercentage == null) this.discountPercentage = 0;
+        if (this.images == null) this.images = new ArrayList<>();
+        if (this.lowStockThreshold == null) this.lowStockThreshold = 10;
         updateProductStatus();
-        
-        // Calculate final price
         this.finalPrice = calculateFinalPrice();
-        
-        // Resolve image URL
         this.imageUrl = resolveImageUrl(this.images);
     }
 
     @PreUpdate
     void onUpdate() {
         this.updatedAt = OffsetDateTime.now();
-        
-        // Ensure non-null values
-        if (this.stock == null) {
-            this.stock = 0;
-        }
-        if (this.discountPercentage == null) {
-            this.discountPercentage = 0;
-        }
-        if (this.images == null) {
-            this.images = new ArrayList<>();
-        }
-        if (this.lowStockThreshold == null) {
-            this.lowStockThreshold = 10;
-        }
-        
-        // Update statuses
+        if (this.discountPercentage == null) this.discountPercentage = 0;
+        if (this.images == null) this.images = new ArrayList<>();
+        if (this.lowStockThreshold == null) this.lowStockThreshold = 10;
         updateProductStatus();
-        
-        // Recalculate final price
         this.finalPrice = calculateFinalPrice();
-        
-        // Update image URL
         this.imageUrl = resolveImageUrl(this.images);
     }
 
@@ -364,14 +240,6 @@ public class Product {
 
     public void setPrice(BigDecimal price) {
         this.price = price;
-    }
-
-    public Integer getStock() {
-        return stock;
-    }
-
-    public void setStock(Integer stock) {
-        this.stock = stock == null ? 0 : stock;
     }
 
     public String getCategory() {
@@ -460,9 +328,5 @@ public class Product {
 
     public void setLowStockThreshold(Integer lowStockThreshold) {
         this.lowStockThreshold = lowStockThreshold == null ? 10 : lowStockThreshold;
-    }
-
-    public String getAvailability() {
-        return stock != null && stock > 0 ? "In stock" : "Out of stock";
     }
 }

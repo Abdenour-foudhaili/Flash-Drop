@@ -39,16 +39,12 @@ export class ProductFormComponent implements OnInit {
     this.productForm = this.fb.group(
       {
         name: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(120)]],
-        description: [
-          '',
-          [Validators.required, Validators.minLength(5), Validators.maxLength(1500)],
-        ],
+        description: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(1500)]],
         price: [0, [Validators.required, Validators.min(0.01)]],
-        stock: [1, [Validators.required, Validators.min(1)]],
         category: ['Other', [Validators.required]],
         discountPercentage: [0, [Validators.required, Validators.min(0), Validators.max(100)]],
-        startDate: ['', [Validators.required]],
-        endDate: ['', [Validators.required]],
+        startDate: [''],
+        endDate: [''],
       },
       { validators: this.dateRangeValidator() }
     );
@@ -83,31 +79,18 @@ export class ProductFormComponent implements OnInit {
   }
 
   updateFlashStatus(): void {
-    const stock = Number(this.productForm.get('stock')?.value);
     const startDate = this.productForm.get('startDate')?.value;
     const endDate = this.productForm.get('endDate')?.value;
 
-    if (!startDate || !endDate) {
-      this.flashStatus = 'N/A';
-      return;
-    }
-
-    if (stock <= 0) {
-      this.flashStatus = 'OUT_OF_STOCK';
-      return;
-    }
+    if (!startDate || !endDate) { this.flashStatus = 'N/A'; return; }
 
     const now = new Date();
     const start = new Date(startDate);
     const end = new Date(endDate);
 
-    if (now < start) {
-      this.flashStatus = 'NOT_STARTED';
-    } else if (now > end) {
-      this.flashStatus = 'EXPIRED';
-    } else {
-      this.flashStatus = 'ACTIVE';
-    }
+    if (now < start) this.flashStatus = 'NOT_STARTED';
+    else if (now > end) this.flashStatus = 'EXPIRED';
+    else this.flashStatus = 'ACTIVE';
   }
 
   getFlashStatusClass(): string {
@@ -204,7 +187,6 @@ export class ProductFormComponent implements OnInit {
       name: value.name || '',
       description: value.description || '',
       price: Number(value.price || 0),
-      stock: Number(value.stock || 0),
       category: value.category || 'Other',
       discountPercentage: Number(value.discountPercentage || 0),
       flashStartDate: value.startDate ? this.toIsoDate(value.startDate) : undefined,

@@ -45,7 +45,6 @@
           <th class="sortable" (click)="setSort('price')">Original Price {{ getSortIndicator('price') }}</th>
           <th>Final Price</th>
           <th class="sortable" (click)="setSort('discountPercentage')">Discount {{ getSortIndicator('discountPercentage') }}</th>
-          <th class="sortable" (click)="setSort('stock')">Stock {{ getSortIndicator('stock') }}</th>
           <th>Product Status</th>
           <th>Flash Status</th>
           <th>Actions</th>
@@ -74,14 +73,6 @@
             <span *ngIf="!product.finalPrice || product.finalPrice === product.price" class="no-discount">-</span>
           </td>
           <td>{{ product.discountPercentage }}%</td>
-          <td>
-            <div class="stock-actions" [class.low-stock]="product.lowStockAlert">
-              <button (click)="decreaseStock(product)">-</button>
-              <span [class.warning]="product.lowStockAlert">{{ product.stock }}</span>
-              <button (click)="increaseStock(product)">+</button>
-            </div>
-            <span *ngIf="product.lowStockAlert" class="low-stock-badge">⚠ Low Stock</span>
-          </td>
           <td>
             <span class="product-status" [ngClass]="getProductStatusClass(product.productStatus)">
               {{ product.productStatus || product.availability }}
