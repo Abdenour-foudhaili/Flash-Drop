@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { BackOfficeRole, BackOfficeUser } from '../../mock/users.mock';
-import { FlashdropMockService } from '../../core/services/flashdrop-mock.service';
+import { User, UserRealService } from '../../core/services/user-real.service';
 
 @Component({
   selector: 'app-utilisateurs-page',
@@ -8,25 +7,42 @@ import { FlashdropMockService } from '../../core/services/flashdrop-mock.service
   styleUrls: ['./utilisateurs-page.component.scss'],
 })
 export class UtilisateursPageComponent implements OnInit {
-  users: BackOfficeUser[] = [];
+  users: User[] = [];
+  selectedUser: Partial<User> | null = null;
 
-  constructor(private mock: FlashdropMockService) {}
+  constructor(private userService: UserRealService) {}
 
   ngOnInit(): void {
-    this.mock.getUsers().subscribe((u) => (this.users = u));
+    this.loadUsers();
   }
 
-  onPrimaryAction(): void {
-    /* TODO: invitation utilisateur Keycloak */
+  loadUsers(): void {
+    this.userService.getAllUsers().subscribe(
+      (u) => (this.users = u),
+      (err) => console.error('Erreur chargement utilisateurs', err)
+    );
   }
 
-  roleLabel(r: BackOfficeRole): string {
-    const map: Record<BackOfficeRole, string> = {
-      admin: 'Administrateur',
-      ops: 'Opérations',
-      support: 'Support',
-      finance: 'Finance',
-    };
-    return map[r];
+  onToggleStatus(user: User): void {
+    this.userService.toggleStatus(user.id).subscribe(() => this.loadUsers());
+  }
+
+  onEdit(user: User): void {
+    this.selectedUser = { ...user };
+  }
+
+  onSave(): void {
+    if (this.selectedUser && this.selectedUser.id) {
+      this.userService.updateUser(this.selectedUser.id, this.selectedUser).subscribe(() => {
+        this.selectedUser = null;
+        this.loadUsers();
+      });
+    }
+  }
+
+  onDelete(id: number): void {
+    if (confirm('Voulez-vous vraiment supprimer cet utilisateur ?')) {
+      this.userService.deleteUser(id).subscribe(() => this.loadUsers());
+    }
   }
 }

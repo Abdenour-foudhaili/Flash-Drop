@@ -61,6 +61,12 @@ public class ProductServiceImpl implements ProductService {
     public ProductResponseDTO getProductById(Long id) {
         Product product = productRepository.findById(id)
             .orElseThrow(() -> new ProductNotFoundException(id));
+        
+        // Don't return archived products
+        if (product.getProductStatus() == ProductStatus.ARCHIVED) {
+            throw new ProductNotFoundException(id);
+        }
+        
         product.updateProductStatus();
         return productMapper.toResponseDTO(product);
     }
@@ -68,7 +74,7 @@ public class ProductServiceImpl implements ProductService {
     @Override
     @Transactional(readOnly = true)
     public List<ProductResponseDTO> getAllProducts() {
-        return productRepository.findAll().stream()
+        return productRepository.findByProductStatusNot(ProductStatus.ARCHIVED).stream()
             .map(p -> { p.updateProductStatus(); return productMapper.toResponseDTO(p); })
             .collect(Collectors.toList());
     }
@@ -79,7 +85,7 @@ public class ProductServiceImpl implements ProductService {
         Sort.Direction sortDirection = "desc".equalsIgnoreCase(direction) ? Sort.Direction.DESC : Sort.Direction.ASC;
         Pageable pageable = PageRequest.of(Math.max(page, 0), Math.min(Math.max(size, 1), 100),
             Sort.by(sortDirection, normalizeSortBy(sortBy)));
-        Page<Product> productPage = productRepository.findAll(pageable);
+        Page<Product> productPage = productRepository.findByProductStatusNot(ProductStatus.ARCHIVED, pageable);
         List<ProductResponseDTO> content = productPage.getContent().stream()
             .map(p -> { p.updateProductStatus(); return productMapper.toResponseDTO(p); })
             .collect(Collectors.toList());
@@ -154,7 +160,7 @@ public class ProductServiceImpl implements ProductService {
     @Override
     @Transactional(readOnly = true)
     public List<ProductResponseDTO> getProductsByCategory(String category) {
-        return productRepository.findByCategoryIgnoreCase(category).stream()
+        return productRepository.findByCategoryIgnoreCaseAndProductStatusNot(category, ProductStatus.ARCHIVED).stream()
             .map(p -> { p.updateProductStatus(); return productMapper.toResponseDTO(p); })
             .collect(Collectors.toList());
     }
@@ -162,7 +168,7 @@ public class ProductServiceImpl implements ProductService {
     @Override
     @Transactional(readOnly = true)
     public List<ProductResponseDTO> searchProducts(String searchTerm) {
-        return productRepository.findByNameContainingIgnoreCase(searchTerm).stream()
+        return productRepository.findByNameContainingIgnoreCaseAndProductStatusNot(searchTerm, ProductStatus.ARCHIVED).stream()
             .map(p -> { p.updateProductStatus(); return productMapper.toResponseDTO(p); })
             .collect(Collectors.toList());
     }

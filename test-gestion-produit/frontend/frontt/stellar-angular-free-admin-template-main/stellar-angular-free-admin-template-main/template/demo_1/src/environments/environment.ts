@@ -4,9 +4,7 @@
 
 export const environment = {
   production: false,
-  // Temporarily connecting directly to Product Service
-  // (API Gateway has routing issues)
-  apiGatewayBaseUrl: 'http://localhost:8082',
+  apiGatewayBaseUrl: 'http://localhost:8081',
 };
 
 /*

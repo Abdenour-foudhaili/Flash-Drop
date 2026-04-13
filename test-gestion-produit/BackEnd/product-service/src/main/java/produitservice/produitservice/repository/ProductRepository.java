@@ -18,8 +18,12 @@ import produitservice.produitservice.entity.enums.ProductStatus;
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
     List<Product> findByProductStatus(ProductStatus status);
+    
+    List<Product> findByProductStatusNot(ProductStatus status);
 
     Page<Product> findByProductStatus(ProductStatus status, Pageable pageable);
+    
+    Page<Product> findByProductStatusNot(ProductStatus status, Pageable pageable);
 
     List<Product> findByFlashSaleStatus(FlashSaleStatus flashSaleStatus);
 
@@ -27,8 +31,12 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     List<Product> findActiveFlashSales(@Param("now") OffsetDateTime now);
 
     List<Product> findByCategoryIgnoreCase(String category);
+    
+    List<Product> findByCategoryIgnoreCaseAndProductStatusNot(String category, ProductStatus status);
 
     List<Product> findByNameContainingIgnoreCase(String name);
+    
+    List<Product> findByNameContainingIgnoreCaseAndProductStatusNot(String name, ProductStatus status);
 
     long countByProductStatus(ProductStatus status);
 }

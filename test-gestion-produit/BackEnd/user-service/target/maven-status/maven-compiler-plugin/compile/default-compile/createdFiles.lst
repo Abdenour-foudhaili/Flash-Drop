@@ -1,0 +1,9 @@
+userservice\userservice\controller\UserController.class
+userservice\userservice\repository\UserRepository.class
+userservice\userservice\config\RabbitMQConfig.class
+userservice\userservice\dto\UserResponseDTO.class
+userservice\userservice\config\SecurityConfig.class
+userservice\userservice\entity\User$UserBuilder.class
+userservice\userservice\UserServiceApplication.class
+userservice\userservice\entity\User.class
+userservice\userservice\service\UserService.class

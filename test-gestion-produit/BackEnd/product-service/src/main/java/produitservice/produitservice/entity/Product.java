@@ -97,6 +97,12 @@ public class Product {
      * @return discounted price or original price if no discount
      */
     public BigDecimal calculateFinalPrice() {
+        // Null guard: return safe default for null price
+        if (price == null) {
+            logger.warn("Product {} has null price, returning ZERO", id);
+            return BigDecimal.ZERO;
+        }
+        
         if (discountPercentage == null || discountPercentage <= 0) {
             return price;
         }
@@ -143,6 +149,11 @@ public class Product {
     }
 
     public void updateProductStatus() {
+        // Don't override ARCHIVED status
+        if (this.productStatus == ProductStatus.ARCHIVED) {
+            return;
+        }
+        
         FlashSaleStatus currentFlashStatus = checkFlashSaleStatus();
         switch (currentFlashStatus) {
             case ACTIVE:   this.productStatus = ProductStatus.FLASH_SALE; break;
@@ -286,7 +297,7 @@ public class Product {
         if ((images == null || images.isEmpty()) && imageUrl != null && !imageUrl.isBlank()) {
             return List.of(imageUrl);
         }
-        return images;
+        return images == null ? new ArrayList<>() : images;
     }
 
     public String getImageUrl() {

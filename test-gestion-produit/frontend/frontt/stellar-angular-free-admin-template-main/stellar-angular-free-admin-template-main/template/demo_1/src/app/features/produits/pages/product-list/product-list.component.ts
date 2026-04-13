@@ -225,7 +225,19 @@ export class ProductListComponent implements OnInit, OnDestroy {
     var shouldDelete = window.confirm('Delete this product? This action cannot be undone.');
 
     if (shouldDelete) {
-      this.productService.deleteProduct(productId).subscribe();
+      this.productService.deleteProduct(productId).subscribe({
+        next: () => {
+          // Reload products after successful deletion
+          this.http.get<CatalogProduct[]>('/products').subscribe({
+            next: (products) => {
+              this.products = products;
+              this.applyFilters(false);
+            },
+            error: (err) => console.error('Failed to reload products:', err)
+          });
+        },
+        error: (err) => console.error('Failed to delete product:', err)
+      });
     }
   }
 
